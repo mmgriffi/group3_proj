@@ -42,8 +42,7 @@ The HomePage has a top bar with menu items. In the main page the user has option
 
 | Action | Description | Image|
 |---|---|----|
-| Make a Booking (top menu) | opens a mock sign-in form |![image](images/wkd_social_signin.jpg)|
-| Select Adventure Type | Once signed in , User is directed to pick an adventure type |![image](images/make_booking1.jpg)|
+| Make a Booking (top menu) | User is directed to pick an adventure type |![image](images/make_booking1.jpg)|
 | Enter Details | User enters their details and clicks Create |![image](images/make_booking2.jpg)|
 
 
