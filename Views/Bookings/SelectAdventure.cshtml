@@ -1,0 +1,45 @@
+﻿<!-- useful debug code - it can show what controller is being used --> 
+<!-- <div class="alert alert-warning">
+    Controller: @ViewContext.RouteData.Values["controller"]
+    <br />
+    Action: @ViewContext.RouteData.Values["action"]
+</div>-->
+@model IEnumerable<wkd_adventure.Models.AdventureOptionViewModel>
+
+@{
+    ViewData["Title"] = "Choose an Adventure";
+    const string defaultAdventure = "Risky Rollercoaster";
+}
+
+<h1 class="mb-4">Choose an Adventure</h1>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+    @foreach (var item in Model)
+    {
+        var isDefault = string.Equals(item.Name, defaultAdventure, StringComparison.OrdinalIgnoreCase);
+
+        <div class="col">
+            <a asp-action="Create"
+               asp-route-adventureType="@item.Name"
+               aria-current="@(isDefault ? "true" : null)"
+               class="card h-100 text-decoration-none text-dark @(isDefault ? "border-primary border-3 shadow" : "shadow-sm")">
+                <img src="@Url.Content(item.ImagePath)"
+                     asp-append-version="true"
+                     class="card-img-top"
+                     style="height: 200px; object-fit: cover;"
+                     alt="@item.Name"
+                     onerror="this.onerror=null;this.src='@Url.Content("~/images/adventures/default.jpg")';" />
+                <div class="card-body text-center">
+                    <h2 class="h5 card-title mb-0">@item.Name </h2>
+                    <p class="card-text">
+                        <strong>Price:</strong> @item.Price.ToString("C")
+                    </p>
+                    @if (isDefault)
+                    {
+                        <span class="badge bg-primary mt-2">Most Popular</span>
+                    }
+                </div>
+            </a>
+        </div>
+    }
+</div>
